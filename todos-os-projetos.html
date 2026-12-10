@@ -29,9 +29,9 @@
 	<link rel="preconnect" href="https://i.ibb.co" crossorigin />
 	<link rel="dns-prefetch" href="https://i.ibb.co" />
 	<!-- Preload das capas do topo para carregamento instantâneo -->
-	<link rel="preload" as="image" href="/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/00_capa.png" fetchpriority="high" />
-	<link rel="preload" as="image" href="/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/00_capa.jpg" fetchpriority="high" />
-	<link rel="preload" as="image" href="/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/00_capa.png" fetchpriority="high" />
+	<link rel="preload" as="image" href="/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/00_capa_v2.png" fetchpriority="high" />
+	<link rel="preload" as="image" href="/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/00_capa_v2.png" fetchpriority="high" />
+	<link rel="preload" as="image" href="/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/00_capa_v2.png" fetchpriority="high" />
 	
 	<link data-minify="1" rel='stylesheet' id='hello-elementor-css' href='/wp-content/cache/min/1/wp-content/themes/hello-elementor/assets/css/reset.css?ver=1779831945' media='all' />
 	<link data-minify="1" rel='stylesheet' id='hello-elementor-theme-style-css' href='/wp-content/cache/min/1/wp-content/themes/hello-elementor/assets/css/theme.css?ver=1779831945' media='all' />
@@ -240,20 +240,76 @@
 			text-decoration: underline;
 		}
 
-		/* Otimização de renderização rápida das imagens */
+		/* Otimização de renderização rápida das imagens e estado fallback limpo */
 		.victor-portfolio__media {
-			background: radial-gradient(circle at center, rgba(0, 126, 255, 0.18) 0%, rgba(2, 11, 31, 0.95) 70%);
+			background: radial-gradient(circle at center, rgba(0, 126, 255, 0.18) 0%, rgba(2, 11, 31, 0.96) 72%);
 			transition: background 0.3s ease;
+			aspect-ratio: 808 / 632;
+			min-height: 245px;
+		}
+
+		.victor-portfolio__media:hover,
+		.victor-portfolio__media:focus {
+			background: radial-gradient(circle at center, rgba(0, 126, 255, 0.24) 0%, rgba(2, 11, 31, 0.96) 72%);
+			color: #67c1ff;
 		}
 
 		.victor-portfolio__media img {
 			opacity: 1;
+			object-fit: cover;
+			object-position: center 20%;
 			transition: opacity 0.3s ease;
 			will-change: opacity;
 		}
 
-		.victor-portfolio__media img:not([src]) {
+		.victor-portfolio__media img:not([src]),
+		.victor-portfolio__media img[src=""] {
 			opacity: 0;
+		}
+
+		#all-projects-grid .victor-portfolio__media span:not([hidden]) {
+			min-width: 0;
+			min-height: 0;
+			width: 100%;
+			height: 100%;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			padding: 24px 20px;
+			border: none;
+			border-radius: 0;
+			background: transparent;
+			box-shadow: none;
+			color: #ffffff;
+			font-family: 'Fellix', sans-serif;
+			font-size: 16px;
+			font-weight: 600;
+			line-height: 1.35;
+			text-align: center;
+			text-transform: none;
+		}
+
+		#all-projects-grid .victor-portfolio__media span:not([hidden])::before {
+			content: "";
+			width: 34px;
+			height: 34px;
+			margin-bottom: 2px;
+			opacity: 0.72;
+			background-repeat: no-repeat;
+			background-position: center;
+			background-size: contain;
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2367c1ff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpath d='m21 15-5-5L5 21'/%3E%3C/svg%3E");
+		}
+
+		#all-projects-grid .victor-portfolio__media span:not([hidden])::after {
+			content: "Capa temporariamente indisponível";
+			font-family: 'Questrial', sans-serif;
+			font-size: 12px;
+			font-weight: 400;
+			color: rgba(169, 215, 255, 0.75);
+			letter-spacing: 0.02em;
 		}
 	</style>
 </head>
@@ -286,8 +342,8 @@
 		<div class="victor-portfolio__grid gallery-grid" id="all-projects-grid">
 			<!-- Identidade Visual - Camila Sunglass -->
 			<article class="victor-portfolio__card hover-scale">
-				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Identidade Visual - Camila Sunglass" data-category="Identidade Visual" data-gallery-key="Identidade Visual - Camila Sunglass" data-cover="/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/00_capa.png" data-gallery="/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/01.jpg|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/02.jpg|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/03.jpg|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/04.jpg|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/05.jpg|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/06.jpg">
-					<img src="/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/00_capa.png" alt="Capa Identidade Visual - Camila Sunglass" fetchpriority="high" decoding="async" onerror="if(this.src!=='https://i.postimg.cc/2yvVPYcg/Capa.png')this.src='https://i.postimg.cc/2yvVPYcg/Capa.png';">
+				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Identidade Visual - Camila Sunglass" data-category="Identidade Visual" data-gallery-key="Identidade Visual - Camila Sunglass" data-cover="/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/00_capa_v2.png" data-gallery="/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/01.jpg|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/02.jpg|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/03.jpg|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/04.jpg|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/05.jpg|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/06.jpg">
+					<img src="/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/00_capa_v2.png" alt="Capa Identidade Visual - Camila Sunglass" fetchpriority="high" decoding="async" onerror="if(this.src!=='https://i.postimg.cc/cLDk1Sx2/Capa.png')this.src='https://i.postimg.cc/cLDk1Sx2/Capa.png';">
 					<span hidden>Identidade Visual - Camila Sunglass</span>
 				</button>
 				<div class="victor-portfolio__content"><h3>Identidade Visual - Camila Sunglass</h3><p>Clique para ver mais</p></div>
@@ -295,8 +351,8 @@
 
 			<!-- Desporto Sem Filtros Podcast -->
 			<article class="victor-portfolio__card hover-scale">
-				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Desporto Sem Filtros Podcast" data-category="Podcast &amp; Identidade Visual" data-gallery-key="Desporto Sem Filtros Podcast" data-cover="/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/00_capa.jpg" data-gallery="/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/01.jpg|/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/02.jpg|/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/03.jpg|/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/04.jpg|/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/05.jpg|/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/06.jpg|/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/07.jpg">
-					<img src="/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/00_capa.jpg" alt="Capa Desporto Sem Filtros Podcast" fetchpriority="high" decoding="async" onerror="if(this.src!=='https://i.postimg.cc/VLjZ9HBM/imgi-163-209bd0256879431-6ac8e58c5a6a3-mini.jpg')this.src='https://i.postimg.cc/VLjZ9HBM/imgi-163-209bd0256879431-6ac8e58c5a6a3-mini.jpg';">
+				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Desporto Sem Filtros Podcast" data-category="Podcast &amp; Identidade Visual" data-gallery-key="Desporto Sem Filtros Podcast" data-cover="/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/00_capa_v2.png" data-gallery="/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/01.jpg|/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/02.jpg|/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/03.jpg|/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/04.jpg|/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/05.jpg|/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/06.jpg|/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/07.jpg">
+					<img src="/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/00_capa_v2.png" alt="Capa Desporto Sem Filtros Podcast" fetchpriority="high" decoding="async" onerror="if(this.src!=='https://i.postimg.cc/pdFQNbpf/CAPA-01.png')this.src='https://i.postimg.cc/pdFQNbpf/CAPA-01.png';">
 					<span hidden>Desporto Sem Filtros Podcast</span>
 				</button>
 				<div class="victor-portfolio__content"><h3>Desporto Sem Filtros Podcast</h3><p>Clique para ver mais</p></div>
@@ -304,87 +360,87 @@
 
 			<!-- Social Media - Equipe de Futebol -->
 			<article class="victor-portfolio__card hover-scale">
-				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Social Media - Equipe de Futebol" data-category="Social Media" data-gallery-key="Social Media - Equipe de Futebol" data-cover="/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/00_capa.png" data-gallery="/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/01.jpg|/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/02.jpg|/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/03.jpg|/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/04.jpg|/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/05.jpg|/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/06.jpg|/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/07.jpg">
-					<img src="/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/00_capa.png" alt="Capa Social Media - Equipe de Futebol" fetchpriority="high" decoding="async" onerror="if(this.src!=='https://i.postimg.cc/vHfqbS4x/01.png')this.src='https://i.postimg.cc/vHfqbS4x/01.png';">
+				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Social Media - Equipe de Futebol" data-category="Social Media" data-gallery-key="Social Media - Equipe de Futebol" data-cover="/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/00_capa_v2.png" data-gallery="/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/01.jpg|/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/02.jpg|/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/03.jpg|/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/04.jpg|/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/05.jpg|/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/06.jpg|/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/07.jpg">
+					<img src="/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/00_capa_v2.png" alt="Capa Social Media - Equipe de Futebol" fetchpriority="high" decoding="async" onerror="if(this.src!=='https://i.postimg.cc/hv7ppzVR/01.png')this.src='https://i.postimg.cc/hv7ppzVR/01.png';">
 					<span hidden>Social Media - Equipe de Futebol</span>
 				</button>
 				<div class="victor-portfolio__content"><h3>Social Media - Equipe de Futebol</h3><p>Clique para ver mais</p></div>
 			</article>
 
-			<!-- 6 Primeiros Novos Cards -->
+			<!-- Social Media - 111bet -->
 			<article class="victor-portfolio__card hover-scale">
-				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Apostamax - Criativos" data-category="Criativos &amp; Social Media" data-gallery-key="Apostamax - Criativos" data-cover="https://i.postimg.cc/RVS5PHBH/CAPA.png" data-gallery="https://i.postimg.cc/VLfQ7C8r/imgi-54-fc4780247674263-69e043d5bd178.png|https://i.postimg.cc/wTq8WmpR/imgi-56-4d3fc9247674263-69e043d5bd7dc.png|https://i.postimg.cc/3J85LvTy/imgi-58-f1ba01247674263-69e043d666aa2.png|https://i.postimg.cc/02kRtwsm/imgi-61-372608247674263-69e043d6659b6.png|https://i.postimg.cc/RVS5PHBc/imgi-64-1dc6dc247674263-69e043d710f0e.png|https://i.postimg.cc/ncFbdDJY/imgi-66-619173247674263-69e043d806af9.png|https://i.postimg.cc/fTznH9N7/imgi-68-6f93de247674263-69e043d8079e5.png|https://i.postimg.cc/28kRHZD7/imgi-70-a8c03f247674263-69e043d8ada09.png|https://i.postimg.cc/Fsr5PL4x/imgi-72-75dce7247674263-69e043d8ae1a0.png|https://i.postimg.cc/GhLwMyCQ/imgi-74-82e651247674263-69e043d955e62.png|https://i.postimg.cc/sDjdnhrm/imgi-76-a6563c247674263-69e043d95659b.png|https://i.postimg.cc/bNyc6thL/imgi-78-e40265247674263-69e043d9f345c.png|https://i.postimg.cc/J4rVTkLP/imgi-80-902d90247674263-69e043d9f25b8.png|https://i.postimg.cc/8PZ8xzph/imgi-82-d15d04247674263-69e043dacf06a.png|https://i.postimg.cc/xT6rB1fv/imgi-85-27f16f247674263-69e043dacde62.png">
-					<img src="https://i.postimg.cc/RVS5PHBH/CAPA.png" alt="Capa Apostamax - Criativos" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
-					<span hidden>Apostamax - Criativos</span>
+				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Social Media - 111bet" data-category="Social Media" data-gallery-key="Social Media - 111bet" data-cover="/wp-content/uploads/portfolio/Social%20Media%20-%20111bet/00_capa.png" data-gallery="/wp-content/uploads/portfolio/Social%20Media%20-%20111bet/01.png|/wp-content/uploads/portfolio/Social%20Media%20-%20111bet/02.png|/wp-content/uploads/portfolio/Social%20Media%20-%20111bet/03.png|/wp-content/uploads/portfolio/Social%20Media%20-%20111bet/04.png|/wp-content/uploads/portfolio/Social%20Media%20-%20111bet/05.png|/wp-content/uploads/portfolio/Social%20Media%20-%20111bet/06.png|/wp-content/uploads/portfolio/Social%20Media%20-%20111bet/07.png|/wp-content/uploads/portfolio/Social%20Media%20-%20111bet/08.png">
+					<img src="/wp-content/uploads/portfolio/Social%20Media%20-%20111bet/00_capa.png" alt="Capa Social Media - 111bet" fetchpriority="high" decoding="async" onerror="if(this.src!=='https://i.postimg.cc/ht8VDbK9/CAPA-01.png')this.src='https://i.postimg.cc/ht8VDbK9/CAPA-01.png';">
+					<span hidden>Social Media - 111bet</span>
 				</button>
-				<div class="victor-portfolio__content"><h3>Apostamax - Criativos</h3><p>Clique para ver mais</p></div>
+				<div class="victor-portfolio__content"><h3>Social Media - 111bet</h3><p>Clique para ver mais</p></div>
 			</article>
 
 			<article class="victor-portfolio__card hover-scale">
-				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Social Media - Agência de Tráfego Pago" data-category="Social Media" data-gallery-key="Social Media - Agência de Tráfego Pago" data-cover="https://i.postimg.cc/DwhgQr3n/CAPA.png" data-gallery="https://i.postimg.cc/FHvZbyXh/imgi-11-12c883219119763-67aca656abd7c.png|https://i.postimg.cc/Sx4rL6by/imgi-12-89ee34219119763-67aca656ae043.png|https://i.postimg.cc/Hkm20w1Y/imgi-13-f8482d219119763-67aca656acbd4.png|https://i.postimg.cc/K8bN7Phc/imgi-14-e762af219119763-67aca656ac4d5.png|https://i.postimg.cc/qvrLcsHv/imgi-15-69dd57219119763-67aca656ad2a8.png|https://i.postimg.cc/cLccFvdZ/imgi-16-23478f219119763-67aca656ae721.png|https://i.postimg.cc/nh113Xnn/imgi-17-38553b219119763-67aca656ad96e.png|https://i.postimg.cc/6phhM8B0/imgi-18-9ffdcc219119763-67aca657d4805.png|https://i.postimg.cc/x1PP6X91/imgi-19-2c1ab4219119763-67aca657d422c.png|https://i.postimg.cc/GmjjX4b4/imgi-20-fb2746219119763-67aca657d3c2d.png|https://i.postimg.cc/Hktt6rTn/imgi-21-daee57219119763-67aca658b4ab7.png|https://i.postimg.cc/2Sxx01CF/imgi-22-b23f6d219119763-67aca658b4f74.png|https://i.postimg.cc/T3cctKTb/imgi-23-da7eed219119763-67aca658b570f.png|https://i.postimg.cc/13KKv8yK/imgi-24-daf434219119763-67aca659e6273.png|https://i.postimg.cc/x1PP6X93/imgi-25-6827d7219119763-67aca659e5d8f.png|https://i.postimg.cc/qvGG1Npw/imgi-26-b20e8e219119763-67aca659e56bb.png|https://i.postimg.cc/9fFYKcfq/imgi-27-27507b219119763-67aca659e6769.png|https://i.postimg.cc/BvQBkJvx/imgi-28-aa3c79219119763-67aca659e6c7f.png|https://i.postimg.cc/mr2yJTr6/imgi-29-fc19c7219119763-67aca65b29002.png|https://i.postimg.cc/k5Xvz751/imgi-30-74cdf4219119763-67aca65b2970b.png|https://i.postimg.cc/fbTfpMbr/imgi-31-8deae7219119763-67aca65b2887a.png">
-					<img src="https://i.postimg.cc/DwhgQr3n/CAPA.png" alt="Capa Social Media - Agência de Tráfego Pago" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
-					<span hidden>Social Media - Agência de Tráfego Pago</span>
+				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Identidade Visual - Animalia" data-category="Identidade Visual" data-gallery-key="Identidade Visual - Animalia" data-cover="/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/00_capa.png" data-gallery="/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/01.png|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/02.png|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/03.png|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/04.png|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/05.png|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/06.png|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/07.png|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/08.png|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/09.png">
+					<img src="/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/00_capa.png" alt="Capa Identidade Visual - Animalia" fetchpriority="high" decoding="async" onerror="if(this.src!=='https://i.postimg.cc/ZqpN78MP/CAPA-ANIMALIA.png')this.src='https://i.postimg.cc/ZqpN78MP/CAPA-ANIMALIA.png';">
+					<span hidden>Identidade Visual - Animalia</span>
 				</button>
-				<div class="victor-portfolio__content"><h3>Social Media - Agência de Tráfego Pago</h3><p>Clique para ver mais</p></div>
+				<div class="victor-portfolio__content"><h3>Identidade Visual - Animalia</h3><p>Clique para ver mais</p></div>
 			</article>
 
 			<article class="victor-portfolio__card hover-scale">
-				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Social Media - Ana Castro" data-category="Social Media" data-gallery-key="Social Media - Ana Castro" data-cover="https://i.postimg.cc/zGg31F8f/CAPA.png" data-gallery="https://i.postimg.cc/RZHqzL4F/imgi-16-3af3c7d6-ab76-49fb-8691-46fa19f57d18.png|https://i.postimg.cc/kgbDdvq2/imgi-17-728b0e99-191e-4b7d-be46-edd6af9e155a.png|https://i.postimg.cc/Z5d0hx40/imgi-18-6a4fce84-5b6c-4895-95f9-636f71ca773b.png|https://i.postimg.cc/6pvTNft2/imgi-33-89421f15-5c13-4787-9608-80e1ce8a6289.png|https://i.postimg.cc/dVyDKjwZ/imgi-35-d491a3ac-8e07-42a8-bab8-11267763ace2.png|https://i.postimg.cc/3xvWHFYv/imgi-37-3da60a78-7692-4ac8-a5e3-8a9a3c43977e.png|https://i.postimg.cc/bwtdj9pn/imgi-41-8d85e974-b1e4-48bc-861e-ac562937948e.png">
-					<img src="https://i.postimg.cc/zGg31F8f/CAPA.png" alt="Capa Social Media - Ana Castro" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
-					<span hidden>Social Media - Ana Castro</span>
+				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Identidade Visual - Malbie Moda Fitness" data-category="Identidade Visual" data-gallery-key="Identidade Visual - Malbie Moda Fitness" data-cover="/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/00_capa.png" data-gallery="/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/01.png|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/02.png|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/03.png|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/04.png|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/05.png|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/06.png|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/07.png|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/08.png|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/09.png|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/10.png|/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/11.png">
+					<img src="/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/00_capa.png" alt="Capa Identidade Visual - Malbie Moda Fitness" fetchpriority="high" decoding="async" onerror="if(this.src!=='https://i.postimg.cc/0jb23xNQ/CAPA-01.png')this.src='https://i.postimg.cc/0jb23xNQ/CAPA-01.png';">
+					<span hidden>Identidade Visual - Malbie Moda Fitness</span>
 				</button>
-				<div class="victor-portfolio__content"><h3>Social Media - Ana Castro</h3><p>Clique para ver mais</p></div>
+				<div class="victor-portfolio__content"><h3>Identidade Visual - Malbie Moda Fitness</h3><p>Clique para ver mais</p></div>
 			</article>
 
 			<article class="victor-portfolio__card hover-scale">
-				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Social Media - Cbeer Bar" data-category="Social Media" data-gallery-key="Social Media - Cbeer Bar" data-cover="https://i.postimg.cc/t4ZDQwsF/CAPA.png" data-gallery="https://i.postimg.cc/mgvjbj9J/imgi-10-71c7dd22-68c3-4f3d-b92d-e639aa3dd42c-rw-1200.png|https://i.postimg.cc/jSpcscfB/imgi-11-8a71a6f3-5a9d-420c-8441-6ebe79347247-rw-1200.png|https://i.postimg.cc/Jzfx1xJV/imgi-12-bafd8ac4-fcd4-41de-af62-591bae16bd58-rw-1200.png|https://i.postimg.cc/sgkmVmSR/imgi-13-e0dd643a-c7bf-4800-8f1b-f6305e13742e-rw-1200.png|https://i.postimg.cc/3xs1K1pK/imgi-14-1b828cd5-ef61-4bd6-ba0c-fd9be43abad1-rw-1200.png|https://i.postimg.cc/Qd2mXm5N/imgi-15-b0e61585-9567-4dd5-88cc-e9442e7c70c8-rw-1200.png|https://i.postimg.cc/0yTn8nmy/imgi-16-0e927e0c-fa3f-4be0-acc2-faee950d5ae4-rw-1200.png|https://i.postimg.cc/8CLHsvBg/imgi-17-1cf310f1-c1fa-465c-81b2-6f48735f96d5-rw-1200.png|https://i.postimg.cc/8CLHsvBD/imgi-18-3e422b7a-c22d-4ff8-8837-adbb0319fb53-rw-1200.png|https://i.postimg.cc/nLqkMmYc/imgi-19-40661dd1-eeb3-490b-8406-e848c1d64627-rw-1200.png|https://i.postimg.cc/8zJwQ97H/imgi-2-48f77da7-1703-4c8f-b9b2-d5164cf28726-rw-1920.png|https://i.postimg.cc/7ZGX8d5g/imgi-3-f7df8f4b-7b73-4dec-9a06-a9a79b71a8a6-rw-1200.png|https://i.postimg.cc/Hkc3DRr4/imgi-4-c291321d-872c-4854-89af-2c65631bf540-rw-1200.png|https://i.postimg.cc/K8kQSw10/imgi-5-670a6667-d2ac-4e25-8258-9b95595dd203-rw-1200.png|https://i.postimg.cc/vZgXFk4q/imgi-6-fc48b0ad-1f37-4599-852f-3872c3f55321-rw-1200.png|https://i.postimg.cc/6pkc9cZL/imgi-7-10127928-a1f3-430f-9bfd-7d1c55619af4-rw-1920.png|https://i.postimg.cc/mgvjbj9m/imgi-8-63706db1-06d2-41bc-bb04-9173927c2971-rw-1200.png|https://i.postimg.cc/L8cDHDPC/imgi-9-555db94d-1287-407b-9cfc-f1815425228d-rw-1200.png">
-					<img src="https://i.postimg.cc/t4ZDQwsF/CAPA.png" alt="Capa Social Media - Cbeer Bar" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
-					<span hidden>Social Media - Cbeer Bar</span>
+				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="MedPrev - Social Media" data-category="Social Media" data-gallery-key="MedPrev - Social Media" data-cover="/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/00_capa.png" data-gallery="/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/01.png|/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/02.png|/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/03.png|/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/04.png|/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/05.png|/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/06.png|/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/07.png|/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/08.png|/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/09.png|/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/10.png">
+					<img src="/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/00_capa.png" alt="Capa MedPrev - Social Media" fetchpriority="high" decoding="async" onerror="if(this.src!=='https://i.postimg.cc/9Fcjrc2C/CAPA-01.png')this.src='https://i.postimg.cc/9Fcjrc2C/CAPA-01.png';">
+					<span hidden>MedPrev - Social Media</span>
 				</button>
-				<div class="victor-portfolio__content"><h3>Social Media - Cbeer Bar</h3><p>Clique para ver mais</p></div>
+				<div class="victor-portfolio__content"><h3>MedPrev - Social Media</h3><p>Clique para ver mais</p></div>
 			</article>
 
 			<article class="victor-portfolio__card hover-scale">
-				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Social Media - Dra. Edirlene Dentista" data-category="Social Media" data-gallery-key="Social Media - Dra. Edirlene Dentista" data-cover="https://i.postimg.cc/2yDM0TN1/CAPA.png" data-gallery="https://i.postimg.cc/0j03Fm9Z/imgi-10-78eb17254128607-6a7b3042f127a.png|https://i.postimg.cc/kGvZz87H/imgi-11-9e19f9254128607-6a7b3042f0be1.png|https://i.postimg.cc/D0PDHs2V/imgi-12-7960ff254128607-6a7b3042f056a.png|https://i.postimg.cc/yxy5t972/imgi-13-852980254128607-6a7b304395ff2.png|https://i.postimg.cc/1RGL8xDV/imgi-14-5b0e40254128607-6a7b304395af5.png|https://i.postimg.cc/wT9nJWk2/imgi-15-df1b1c254128607-6a7b3043956ae.png|https://i.postimg.cc/dtJgdW9S/imgi-16-f28f9d254128607-6a7b304430134.png|https://i.postimg.cc/NfQZTNxz/imgi-17-fee414254128607-6a7b30442ee8a.png|https://i.postimg.cc/TYTBmkcZ/imgi-18-b0681e254128607-6a7b304430755.png|https://i.postimg.cc/jdRBN8XY/imgi-19-ca9056254128607-6a7b30442fb41.png|https://i.postimg.cc/pXP380ZW/imgi-20-8886a4254128607-6a7b30442f508.png|https://i.postimg.cc/qMpWnmLp/imgi-21-75b515254128607-6a7b3044bc73b.png|https://i.postimg.cc/MKzgRsDZ/imgi-22-45dffe254128607-6a7b304539a46.png|https://i.postimg.cc/RVv2fPR0/imgi-23-28f126254128607-6a7b304596cc8.png|https://i.postimg.cc/3NTVt9Qj/imgi-6-9030c7254128607-6a7b304201cb3.png|https://i.postimg.cc/hvB62MRr/imgi-7-d6a6d8254128607-6a7b30420235e.png|https://i.postimg.cc/vTsk0Xwt/imgi-8-00ceea254128607-6a7b304277fe5.png|https://i.postimg.cc/tJNfwP9P/imgi-9-06e69a254128607-6a7b3042784a4.png">
-					<img src="https://i.postimg.cc/2yDM0TN1/CAPA.png" alt="Capa Social Media - Dra. Edirlene Dentista" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
-					<span hidden>Social Media - Dra. Edirlene Dentista</span>
+				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Social Media - Destak +" data-category="Social Media" data-gallery-key="Social Media - Destak +" data-cover="/wp-content/uploads/portfolio/Social%20Media%20-%20Destak%20%2B/00_capa.png" data-gallery="/wp-content/uploads/portfolio/Social%20Media%20-%20Destak%20%2B/01.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Destak%20%2B/02.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Destak%20%2B/03.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Destak%20%2B/04.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Destak%20%2B/05.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Destak%20%2B/06.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Destak%20%2B/07.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Destak%20%2B/08.png">
+					<img src="/wp-content/uploads/portfolio/Social%20Media%20-%20Destak%20%2B/00_capa.png" alt="Capa Social Media - Destak +" fetchpriority="high" decoding="async" onerror="if(this.src!=='https://i.postimg.cc/QC0YBGgq/CAPA-01.png')this.src='https://i.postimg.cc/QC0YBGgq/CAPA-01.png';">
+					<span hidden>Social Media - Destak +</span>
 				</button>
-				<div class="victor-portfolio__content"><h3>Social Media - Dra. Edirlene Dentista</h3><p>Clique para ver mais</p></div>
+				<div class="victor-portfolio__content"><h3>Social Media - Destak +</h3><p>Clique para ver mais</p></div>
 			</article>
 
 			<article class="victor-portfolio__card hover-scale">
-				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Social Media - Mikael iPhones" data-category="Social Media" data-gallery-key="Social Media - Mikael iPhones" data-cover="https://i.postimg.cc/N0PpyDjz/CAPA.png" data-gallery="https://i.postimg.cc/s20wBm2D/imgi-10-8f7f5d254129941-6a7b358e29441.png|https://i.postimg.cc/PqF2Lyqx/imgi-11-981ca7254129941-6a7b358e29e24.png|https://i.postimg.cc/V6xggNMt/imgi-12-0db4ca254129941-6a7b358e2a356.png|https://i.postimg.cc/HxqzzLXC/imgi-13-981ce0254129941-6a7b358e9ffec.png|https://i.postimg.cc/br1TBjHF/imgi-14-52b0b2254129941-6a7b358f4d3b3.png|https://i.postimg.cc/VvXRVcBV/imgi-15-baaf21254129941-6a7b358f4dcb9.png|https://i.postimg.cc/gj3DTPHP/imgi-16-57b2fc254129941-6a7b358f4bc14.png|https://i.postimg.cc/y6RvdFCq/imgi-17-2bbbb1254129941-6a7b358f4c5ff.png|https://i.postimg.cc/L6BDk2st/imgi-18-c7e706254129941-6a7b358f4ca3a.png|https://i.postimg.cc/hPbs8cGb/imgi-19-625b6d254129941-6a7b358f4d8c0.png|https://i.postimg.cc/gkqsym0K/imgi-20-9fc5e9254129941-6a7b358f4c17b.png|https://i.postimg.cc/Kvrf7xYN/imgi-21-9f932b254129941-6a7b358f4ce70.png|https://i.postimg.cc/15cB0szC/imgi-22-ed45c8254129941-6a7b358ff0ecc.png|https://i.postimg.cc/5Nqg5btZ/imgi-23-a54d70254129941-6a7b359068654.png|https://i.postimg.cc/CxhNmXZ9/imgi-24-44bc2f254129941-6a7b359069015.png|https://i.postimg.cc/sgjcwqB8/imgi-25-a5ffbb254129941-6a7b359067f81.png|https://i.postimg.cc/RZSRXy60/imgi-26-b49f8a254129941-6a7b359068b4e.png|https://i.postimg.cc/wjqV0Zy7/imgi-27-4b0f0f254129941-6a7b3590e57e0.png|https://i.postimg.cc/d0S4760Q/imgi-8-8a1714254129941-6a7b358dadf37.png|https://i.postimg.cc/vmS31hmZ/imgi-9-1ad79b254129941-6a7b358e29934.png">
-					<img src="https://i.postimg.cc/N0PpyDjz/CAPA.png" alt="Capa Social Media - Mikael iPhones" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
-					<span hidden>Social Media - Mikael iPhones</span>
+				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Social Media - Eduarda Cavalcante" data-category="Social Media" data-gallery-key="Social Media - Eduarda Cavalcante" data-cover="/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/00_capa.png" data-gallery="/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/01.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/02.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/03.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/04.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/05.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/06.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/07.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/08.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/09.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/10.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/11.png">
+					<img src="/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/00_capa.png" alt="Capa Social Media - Eduarda Cavalcante" fetchpriority="high" decoding="async" onerror="if(this.src!=='https://i.postimg.cc/yYTvnSGc/CAPA-01.png')this.src='https://i.postimg.cc/yYTvnSGc/CAPA-01.png';">
+					<span hidden>Social Media - Eduarda Cavalcante</span>
 				</button>
-				<div class="victor-portfolio__content"><h3>Social Media - Mikael iPhones</h3><p>Clique para ver mais</p></div>
+				<div class="victor-portfolio__content"><h3>Social Media - Eduarda Cavalcante</h3><p>Clique para ver mais</p></div>
 			</article>
 
-			<!-- 7. Social Media - Paneco (Capas Single Spotify) -->
+			<!-- 7. Social Media - Loja de iphone -->
 			<article class="victor-portfolio__card hover-scale">
-				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Capas Single Spotify" data-category="Social Media" data-gallery-key="Capas Single Spotify" data-cover="https://i.postimg.cc/6Qb8WcZn/01.png" data-gallery="https://i.postimg.cc/9MQ6cthP/CAPA-ELA-PERDE-A-VERGONHA.jpg|https://i.postimg.cc/Y04TWrjY/CAPA-NAO-SE-FAZ-DE-SANTA.jpg|https://i.postimg.cc/wMtnmq3F/CAPA-PARAISO-DE-PIRANHA.jpg|https://i.postimg.cc/4yKj9fnF/CAPA-PULA-EM-MIM-PERERECA.jpg|https://i.postimg.cc/6q7FvWTG/CAPA-BEAT-WINDOWS.jpg">
-					<img src="https://i.postimg.cc/6Qb8WcZn/01.png" alt="Capa Capas Single Spotify" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
-					<span hidden>Capas Single Spotify</span>
+				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Social Media - Loja de iphone" data-category="Social Media" data-gallery-key="Social Media - Loja de iphone" data-cover="/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/00_capa.png" data-gallery="/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/01.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/02.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/03.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/04.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/05.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/06.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/07.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/08.png|/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/09.png">
+					<img src="/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/00_capa.png" alt="Capa Social Media - Loja de iphone" fetchpriority="high" decoding="async" onerror="if(this.src!=='https://i.postimg.cc/gJJWkW6s/CAPA-01.png')this.src='https://i.postimg.cc/gJJWkW6s/CAPA-01.png';">
+					<span hidden>Social Media - Loja de iphone</span>
 				</button>
-				<div class="victor-portfolio__content"><h3>Capas Single Spotify</h3><p>Clique para ver mais</p></div>
+				<div class="victor-portfolio__content"><h3>Social Media - Loja de iphone</h3><p>Clique para ver mais</p></div>
 			</article>
 
-			<!-- 8. Social Media - Corretora de Imóveis -->
+			<!-- 8. Social Media - You Bloom -->
 			<article class="victor-portfolio__card hover-scale">
-				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Social Media - Corretora de Imóveis" data-category="Social Media" data-gallery-key="Social Media - Corretora de Imóveis" data-cover="https://i.postimg.cc/vZkGN1rM/CAPA.png" data-gallery="https://i.postimg.cc/VL7fXZ59/imgi-40-1409ea161156353-651df8b855415.png|https://i.postimg.cc/HsSYbvjw/imgi-41-8c67dd161156353-651df8b855d7e.png|https://i.postimg.cc/zXdzT23S/imgi-42-f18d8f161156353-651df8b8547d3.png|https://i.postimg.cc/vZkGN1ry/imgi-43-6e787f161156353-651df8b8be5f5.png|https://i.postimg.cc/cL2dbKRN/imgi-44-995f1b161156353-651df8b8bd024.png|https://i.postimg.cc/JzvR2yNM/imgi-45-d8431e161156353-651df8b8bf10d.png|https://i.postimg.cc/RZyvD37S/imgi-46-c4dcec161156353-651df8b95a5d2.png|https://i.postimg.cc/qvSp5tsR/imgi-48-d5af30161156353-651df8b959a80.png|https://i.postimg.cc/CxXwQZG5/imgi-49-cc9d9f161156353-651df8b9f1a1d.png|https://i.postimg.cc/cL2dbKRr/imgi-50-fb47e2161156353-651df8b9f25c5.png|https://i.postimg.cc/t4w9M13Z/imgi-51-1b4ba9161156353-651df8b9f0ba0.png|https://i.postimg.cc/PqDdstyX/imgi-52-930fe4161156353-651df8bb5d255.png|https://i.postimg.cc/mr9TfbjF/imgi-54-f161f9161156353-651df8bb5dcd5.png|https://i.postimg.cc/s2W3dVmW/imgi-55-b80e92161156353-640fe3247add5.png|https://i.postimg.cc/tg69QXkx/imgi-56-b40c35161156353-640fe32479d38.png|https://i.postimg.cc/q7KpVkwn/imgi-57-b0ab63161156353-640fe3247bbe4.png|https://i.postimg.cc/d1KwJzN6/imgi-58-c4921b161156353-63ec111b8fcfa.png|https://i.postimg.cc/cHN0dVkb/imgi-59-41304e161156353-63ec111b90f67.png|https://i.postimg.cc/zBS5v09N/imgi-60-776f80161156353-63ec111b92167.png|https://i.postimg.cc/Ss7qRDwS/imgi-61-6ffd39161156353-63c047d6d7157.png">
-					<img src="https://i.postimg.cc/vZkGN1rM/CAPA.png" alt="Capa Social Media - Corretora de Imóveis" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
-					<span hidden>Social Media - Corretora de Imóveis</span>
+				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Social Media - You Bloom" data-category="Social Media" data-gallery-key="Social Media - You Bloom" data-cover="/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/00_capa.png" data-gallery="/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/01.png|/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/02.png|/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/03.png|/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/04.png|/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/05.png|/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/06.png|/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/07.png|/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/08.png|/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/09.png|/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/10.png|/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/11.png">
+					<img src="/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/00_capa.png" alt="Capa Social Media - You Bloom" fetchpriority="high" decoding="async" onerror="if(this.src!=='https://i.postimg.cc/SsBkZPJ5/CAPA-01.png')this.src='https://i.postimg.cc/SsBkZPJ5/CAPA-01.png';">
+					<span hidden>Social Media - You Bloom</span>
 				</button>
-				<div class="victor-portfolio__content"><h3>Social Media - Corretora de Imóveis</h3><p>Clique para ver mais</p></div>
+				<div class="victor-portfolio__content"><h3>Social Media - You Bloom</h3><p>Clique para ver mais</p></div>
 			</article>
 
-			<!-- 9. SOUL - Identidade Visual -->
+			<!-- 9. Social Media - Ótica Diniz -->
 			<article class="victor-portfolio__card hover-scale">
-				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="SOUL - Identidade Visual" data-category="Identidade Visual" data-gallery-key="SOUL - Identidade Visual" data-cover="https://i.postimg.cc/cJqw2PrW/CAPA.png" data-gallery="https://i.postimg.cc/FKt38w7N/imgi-132-c3649f136716097-62011e214b34e.png|https://i.postimg.cc/JhwZvSGr/imgi-135-b883d8136716097-62011e214974d.png|https://i.postimg.cc/ncPvYXxD/imgi-138-f028b2136716097-62011e214bac4.png|https://i.postimg.cc/q78yTQ3m/imgi-141-f92865136716097-62011e214aab0.png|https://i.postimg.cc/vBb9H97T/imgi-144-78e325136716097-62011e2148eb9.png|https://i.postimg.cc/j5tNdNHk/imgi-147-fb940e136716097-62011e214a0aa.png|https://i.postimg.cc/ZRHN9RjW/imgi-150-2ea299136716097-61fe85946f057.png|https://i.postimg.cc/7hL2SkW8/imgi-153-86d450136716097-61fe85946e125.png">
-					<img src="https://i.postimg.cc/cJqw2PrW/CAPA.png" alt="Capa SOUL - Identidade Visual" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
-					<span hidden>SOUL - Identidade Visual</span>
+				<button class="victor-portfolio__media js-portfolio-open" type="button" data-title="Social Media - Ótica Diniz" data-category="Social Media" data-gallery-key="Social Media - Ótica Diniz" data-cover="/wp-content/uploads/portfolio/Social%20Media%20-%20%C3%93tica%20Diniz/00_capa.png" data-gallery="/wp-content/uploads/portfolio/Social%20Media%20-%20%C3%93tica%20Diniz/01.png|/wp-content/uploads/portfolio/Social%20Media%20-%20%C3%93tica%20Diniz/02.png|/wp-content/uploads/portfolio/Social%20Media%20-%20%C3%93tica%20Diniz/03.png|/wp-content/uploads/portfolio/Social%20Media%20-%20%C3%93tica%20Diniz/04.png|/wp-content/uploads/portfolio/Social%20Media%20-%20%C3%93tica%20Diniz/05.png|/wp-content/uploads/portfolio/Social%20Media%20-%20%C3%93tica%20Diniz/06.png">
+					<img src="/wp-content/uploads/portfolio/Social%20Media%20-%20%C3%93tica%20Diniz/00_capa.png" alt="Capa Social Media - Ótica Diniz" fetchpriority="high" decoding="async" onerror="if(this.src!=='https://i.postimg.cc/VvmHL9T8/CAPA-01.png')this.src='https://i.postimg.cc/VvmHL9T8/CAPA-01.png';">
+					<span hidden>Social Media - Ótica Diniz</span>
 				</button>
-				<div class="victor-portfolio__content"><h3>SOUL - Identidade Visual</h3><p>Clique para ver mais</p></div>
+				<div class="victor-portfolio__content"><h3>Social Media - Ótica Diniz</h3><p>Clique para ver mais</p></div>
 			</article>
 		</div>
 	</main>
@@ -407,12 +463,7 @@
 			<figure class="victor-lightbox__figure">
 				<img class="victor-lightbox__image" src="" alt="" fetchpriority="high" referrerpolicy="no-referrer">
 				<iframe class="victor-lightbox__video" src="" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen hidden></iframe>
-				<figcaption class="victor-lightbox__caption">
-					<div>
-						<strong></strong>
-						<span></span>
-					</div>
-				</figcaption>
+				<figcaption class="victor-lightbox__caption"><strong></strong><span></span></figcaption>
 			</figure>
 			<button class="victor-lightbox__nav victor-lightbox__nav--next" type="button" aria-label="Proxima arte" data-lightbox-next>
 				<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -445,11 +496,63 @@
 		let failedAttempts = 0;
 		let currentTitle = '';
 		let currentCategory = '';
+		let renderToken = 0;
+		const resolvedUrlCache = new Map();
 
 		const stage = lightbox.querySelector('.victor-lightbox__figure');
 
 		function isVideoUrl(url) {
 			return typeof url === 'string' && (url.includes('vimeo.com') || url.includes('player.vimeo.com') || url.endsWith('.mp4'));
+		}
+
+		function isPostimageHost(url) {
+			return typeof url === 'string' && /^https?:\/\/[^/]*postimg\.cc\//i.test(url);
+		}
+
+		function isExternalHttpUrl(url) {
+			return typeof url === 'string' && /^https?:\/\//i.test(url);
+		}
+
+		function buildFallbackSvg(cardTitle, subtitle) {
+			const safeTitle = encodeURIComponent(cardTitle || 'Projeto');
+			const safeSub = encodeURIComponent(subtitle || 'Artes temporariamente indisponíveis');
+			return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="%23020b1f"/><rect x="16" y="16" width="768" height="568" rx="12" fill="none" stroke="%23007eff" stroke-opacity="0.45" stroke-width="1.5"/><text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="%23ffffff" font-family="sans-serif" font-size="26" font-weight="bold">${safeTitle}</text><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="%23a9d7ff" font-family="sans-serif" font-size="16" opacity="0.8">${safeSub}</text></svg>`;
+		}
+
+		function resolveExternalImageUrl(url, timeoutMs = 3500) {
+			if (!url) return Promise.resolve(null);
+			if (!isExternalHttpUrl(url) || isVideoUrl(url)) return Promise.resolve(url);
+			if (resolvedUrlCache.has(url)) return resolvedUrlCache.get(url);
+
+			const pending = (async () => {
+				const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+				const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+				try {
+					const response = await fetch(url, {
+						mode: 'cors',
+						referrerPolicy: 'no-referrer',
+						signal: controller ? controller.signal : undefined
+					});
+					if (timer) clearTimeout(timer);
+					if (!response.ok) return null;
+					const contentType = response.headers.get('content-type') || '';
+					if (contentType && !contentType.toLowerCase().startsWith('image/')) return null;
+					const blob = await response.blob();
+					if (!blob || blob.size === 0) return null;
+					// Rejeita imagem padrão de erro 503 do Postimage (4351 bytes, 320x320) mesmo se vier cacheada
+					if (isPostimageHost(url) && blob.size > 4000 && blob.size < 4700) {
+						return null;
+					}
+					return URL.createObjectURL(blob);
+				} catch (err) {
+					if (timer) clearTimeout(timer);
+					if (isPostimageHost(url)) return null;
+					return null;
+				}
+			})();
+
+			resolvedUrlCache.set(url, pending);
+			return pending;
 		}
 
 		function getManifestGallery(button) {
@@ -472,14 +575,20 @@
 		function buildGallery(button) {
 			const cover = (button.dataset.cover || '').trim();
 			let list = [];
+			const folderImages = getManifestGallery(button);
 			const manualGallery = (button.dataset.gallery || '').split('|').filter(Boolean);
-			if (manualGallery.length) {
-				list = manualGallery;
-			} else {
-				const folderImages = getManifestGallery(button);
-				if (folderImages.length > 0) {
-					list = folderImages;
+
+			if (folderImages.length > 0) {
+				const seen = new Set(folderImages);
+				list = [...folderImages];
+				for (const item of manualGallery) {
+					if (!seen.has(item)) {
+						seen.add(item);
+						list.push(item);
+					}
 				}
+			} else if (manualGallery.length) {
+				list = manualGallery;
 			}
 
 			if (list.length > 1 && cover) {
@@ -489,46 +598,109 @@
 
 			if (list.length > 0) return list;
 
-			const thumbSrc = button.querySelector('img')?.src;
-			if (thumbSrc && !button.querySelector('img')?.hidden) {
+			const thumb = button.querySelector('img');
+			const thumbSrc = thumb && !thumb.hidden ? thumb.getAttribute('src') : '';
+			if (thumbSrc) {
 				return [thumbSrc];
 			}
 
-			const cardTitle = button.dataset.title || 'Projeto';
-			const svgPlaceholder = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="%23020b1f"/><rect x="4" y="4" width="792" height="592" rx="12" fill="none" stroke="%23007eff" stroke-width="2" stroke-dasharray="8 8"/><text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" fill="%2367c1ff" font-family="sans-serif" font-size="28" font-weight="bold">${encodeURIComponent(cardTitle)}</text><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="%23ffffff" font-family="sans-serif" font-size="16" opacity="0.75">Artes em breve</text></svg>`;
-			return [svgPlaceholder];
+			return [buildFallbackSvg(button.dataset.title || 'Projeto', 'Artes temporariamente indisponíveis')];
 		}
-
-		function updateCardCover(button) {
-			const manualCover = button.dataset.cover;
-			const items = getManifestGallery(button);
-			const cover = manualCover || items[0] || '';
-			const thumb = button.querySelector('img');
-			const label = button.querySelector('span');
-
-			if (!thumb || !label) return;
-
-			if (cover) {
-				if (thumb.getAttribute('src') !== cover) {
-					thumb.src = cover;
-				}
-				thumb.hidden = false;
-				label.hidden = true;
-				return;
-			}
-
-			thumb.hidden = true;
-			label.hidden = false;
-		}
-
-		function applyPortfolioCovers() {
-			document.querySelectorAll('.js-portfolio-open').forEach(updateCardCover);
-		}
-
-		applyPortfolioCovers();
 
 		const fallbackUrlMap = {
-			'/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/00_capa.jpg': 'https://i.postimg.cc/VLjZ9HBM/imgi-163-209bd0256879431-6ac8e58c5a6a3-mini.jpg',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20%C3%93tica%20Diniz/00_capa.png': 'https://i.postimg.cc/VvmHL9T8/CAPA-01.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20%C3%93tica%20Diniz/01.png': 'https://i.postimg.cc/tJpmCdfq/01.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20%C3%93tica%20Diniz/02.png': 'https://i.postimg.cc/7hwQY1cY/02.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20%C3%93tica%20Diniz/03.png': 'https://i.postimg.cc/Rh4bV18M/03.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20%C3%93tica%20Diniz/04.png': 'https://i.postimg.cc/3NYbJj6m/04.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20%C3%93tica%20Diniz/05.png': 'https://i.postimg.cc/T10NyLM9/05.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20%C3%93tica%20Diniz/06.png': 'https://i.postimg.cc/pVJ6c7hH/06.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/00_capa.png': 'https://i.postimg.cc/SsBkZPJ5/CAPA-01.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/01.png': 'https://i.postimg.cc/fyYZ1vd3/276d2e250904111-6a29b4684fcbf.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/02.png': 'https://i.postimg.cc/qMX4Lj0n/29352e250904111-6a29b4684f40b.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/03.png': 'https://i.postimg.cc/k40qjHBh/3a4dbb250904111-6a29b4693fc8b.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/04.png': 'https://i.postimg.cc/vBJbPK4d/44f522250904111-6a29b4693f706.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/05.png': 'https://i.postimg.cc/8cLDxbvp/57d61f250904111-6a29b46940718.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/06.png': 'https://i.postimg.cc/mk7RKS9z/6067dd250904111-6a29b4693ec8f.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/07.png': 'https://i.postimg.cc/DydngBFX/7947d7250904111-6a29b4684efc3.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/08.png': 'https://i.postimg.cc/zvT54khf/81d18e250904111-6a29b4693f1bf.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/09.png': 'https://i.postimg.cc/RFk4PYNy/9ecf2e250904111-6a29b4684eb30.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/10.png': 'https://i.postimg.cc/gkqmDNdh/aa30ec250904111-6a29b4684f855.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20You%20Bloom/11.png': 'https://i.postimg.cc/NM3BNn5n/e16789250904111-6a29b469401a1.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/00_capa.png': 'https://i.postimg.cc/gJJWkW6s/CAPA-01.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/01.png': 'https://i.postimg.cc/RFFBVBnG/01.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/02.png': 'https://i.postimg.cc/wvGd1GXd/02.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/03.png': 'https://i.postimg.cc/266D8DBH/03.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/04.png': 'https://i.postimg.cc/90wHZYb0/04.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/05.png': 'https://i.postimg.cc/nVXX38w9/05.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/06.png': 'https://i.postimg.cc/NGZ5VN3B/06.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/07.png': 'https://i.postimg.cc/28vVfQY1/07.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/08.png': 'https://i.postimg.cc/7Y7fy34g/08.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Loja%20de%20iphone/09.png': 'https://i.postimg.cc/fRNkWVW7/09.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/00_capa.png': 'https://i.postimg.cc/yYTvnSGc/CAPA-01.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/01.png': 'https://i.postimg.cc/9FBJ1qkT/01.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/02.png': 'https://i.postimg.cc/ZKLVjyQr/02.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/03.png': 'https://i.postimg.cc/m2S8VFnN/03.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/04.png': 'https://i.postimg.cc/7YNmXTRN/04.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/05.png': 'https://i.postimg.cc/xTPtgbZR/05.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/06.png': 'https://i.postimg.cc/TYcCQWsC/06.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/07.png': 'https://i.postimg.cc/qMGjQCFb/07.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/08.png': 'https://i.postimg.cc/135Md3xc/08.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/09.png': 'https://i.postimg.cc/7ZYXRZvV/09.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/10.png': 'https://i.postimg.cc/Jz4KFzwp/10.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Eduarda%20Cavalcante/11.png': 'https://i.postimg.cc/7ZYXRZvt/11.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Destak%20%2B/00_capa.png': 'https://i.postimg.cc/QC0YBGgq/CAPA-01.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Destak%20%2B/01.png': 'https://i.postimg.cc/vZtFrBrq/63e379259702941-6b195dc82082f.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Destak%20%2B/02.png': 'https://i.postimg.cc/7Zn8361D/71a22d259702941-6b195dc7a4914.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Destak%20%2B/03.png': 'https://i.postimg.cc/wjQ8Xv5q/81c260259702941-6b195dc7a520a.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Destak%20%2B/04.png': 'https://i.postimg.cc/fbW4BN5M/a8c34a259702941-6b195dc820c16.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Destak%20%2B/05.png': 'https://i.postimg.cc/SKQ0DhVq/bed16d259702941-6b195dc82019c.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Destak%20%2B/06.png': 'https://i.postimg.cc/zGFZCBC0/ddd853259702941-6b195dc7a4d7d.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Destak%20%2B/07.png': 'https://i.postimg.cc/3xF5XRXL/e4847e259702941-6b195dc7a437a.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Destak%20%2B/08.png': 'https://i.postimg.cc/W1wLG3G5/f244ca259702941-6b195dc8204e7.png',
+			'/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/00_capa.png': 'https://i.postimg.cc/9Fcjrc2C/CAPA-01.png',
+			'/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/01.png': 'https://i.postimg.cc/m2TGtT4b/01.png',
+			'/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/02.png': 'https://i.postimg.cc/qMpdzprr/02.png',
+			'/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/03.png': 'https://i.postimg.cc/yY7zk7KB/03.png',
+			'/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/04.png': 'https://i.postimg.cc/BQJGXJ36/04.png',
+			'/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/05.png': 'https://i.postimg.cc/dtJKLJFh/05.png',
+			'/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/06.png': 'https://i.postimg.cc/RVvzNvmJ/06.png',
+			'/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/07.png': 'https://i.postimg.cc/RVvzNvmf/07.png',
+			'/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/08.png': 'https://i.postimg.cc/HsTCVTmM/08.png',
+			'/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/09.png': 'https://i.postimg.cc/BQJGXJ32/12.png',
+			'/wp-content/uploads/portfolio/MedPrev%20-%20Social%20Media/10.png': 'https://i.postimg.cc/sDKCWbfx/13.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/00_capa.png': 'https://i.postimg.cc/0jb23xNQ/CAPA-01.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/01.png': 'https://i.postimg.cc/qqzMY07q/0a94fb259766967-6b1ac66edd2f9.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/02.png': 'https://i.postimg.cc/J0G4gmh7/0ab243259766967-6b1ac66edc4a7.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/03.png': 'https://i.postimg.cc/HnRs1KJr/15f2d1259766967-6b1ac66edbd77.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/04.png': 'https://i.postimg.cc/PJ9rncLq/1e5f23259766967-6b1ac66edcbd5.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/05.png': 'https://i.postimg.cc/kGzXPZVt/251365259766967-6b1ac66eda85e.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/06.png': 'https://i.postimg.cc/L5w6F7q5/5cdd4c259766967-6b1ac66edb601.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/07.png': 'https://i.postimg.cc/kGzXPZVV/6a2379259766967-6b1ac66ee056e.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/08.png': 'https://i.postimg.cc/1X251Tgn/81cece259766967-6b1ac66ede195.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/09.png': 'https://i.postimg.cc/wMZTYPtL/c3acdb259766967-6b1ac66edfe20.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/10.png': 'https://i.postimg.cc/cC24GjKm/c576a0259766967-6b1ac66ee0c39.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Malbie%20Moda%20Fitness/11.png': 'https://i.postimg.cc/d3LtXv0D/e6cc1f259766967-6b1ac66ede8f6.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/00_capa.png': 'https://i.postimg.cc/ZqpN78MP/CAPA-ANIMALIA.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/01.png': 'https://i.postimg.cc/fbmd2crY/01.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/02.png': 'https://i.postimg.cc/6QnZjrmh/02.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/03.png': 'https://i.postimg.cc/HLXMZwND/03.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/04.png': 'https://i.postimg.cc/KzbMd160/04.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/05.png': 'https://i.postimg.cc/ZqpN78Qk/05.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/06.png': 'https://i.postimg.cc/VNntGqV3/06.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/07.png': 'https://i.postimg.cc/26YZP1sX/07.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/08.png': 'https://i.postimg.cc/fLs96VGp/08.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Animalia/09.png': 'https://i.postimg.cc/gJpZfxC1/09.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20111bet/00_capa.png': 'https://i.postimg.cc/ht8VDbK9/CAPA-01.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20111bet/01.png': 'https://i.postimg.cc/L8kj9BmB/01.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20111bet/02.png': 'https://i.postimg.cc/cL7fxMdm/02.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20111bet/03.png': 'https://i.postimg.cc/W1m0N6s8/03.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20111bet/04.png': 'https://i.postimg.cc/mr8MMLzJ/04.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20111bet/05.png': 'https://i.postimg.cc/9M09Y6yX/05.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20111bet/06.png': 'https://i.postimg.cc/Y0mmJQXY/06.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20111bet/07.png': 'https://i.postimg.cc/J0BB9jTN/07.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20111bet/08.png': 'https://i.postimg.cc/9X48WSKZ/08.png',
+			'/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/00_capa_v2.png': 'https://i.postimg.cc/pdFQNbpf/CAPA-01.png',
 			'/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/01.jpg': 'https://i.postimg.cc/Kvnp7sr3/imgi-142-5ad757256879431-6ac8e58c56b4d-mini.jpg',
 			'/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/02.jpg': 'https://i.postimg.cc/QxpYgnk9/imgi-145-04996d256879431-6ac8e58c59e0c-mini.jpg',
 			'/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/03.jpg': 'https://i.postimg.cc/7Ygt1QM5/imgi-148-bd6ca3256879431-6ac8e58c57021-mini.jpg',
@@ -536,14 +708,14 @@
 			'/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/05.jpg': 'https://i.postimg.cc/mgjdJznr/imgi-154-f9adad256879431-6ac8e58c592d6-mini.jpg',
 			'/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/06.jpg': 'https://i.postimg.cc/tggrjR0Y/imgi-157-926a79256879431-6ac8e58c57fab-mini.jpg',
 			'/wp-content/uploads/portfolio/Desporto%20Sem%20Filtros%20Podcast/07.jpg': 'https://i.postimg.cc/g00MWc98/imgi-160-579150256879431-6ac8e58c5750a-mini.jpg',
-			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/00_capa.png': 'https://i.postimg.cc/2yvVPYcg/Capa.png',
+			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/00_capa_v2.png': 'https://i.postimg.cc/cLDk1Sx2/Capa.png',
 			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/01.jpg': 'https://i.postimg.cc/vBC4qThM/01.jpg',
 			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/02.jpg': 'https://i.postimg.cc/TwBK719n/02.jpg',
 			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/03.jpg': 'https://i.postimg.cc/85x7KcHx/03.jpg',
 			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/04.jpg': 'https://i.postimg.cc/V62JGvgc/04.jpg',
 			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/05.jpg': 'https://i.postimg.cc/fL1V2yCs/05.jpg',
 			'/wp-content/uploads/portfolio/Identidade%20Visual%20-%20Camila%20Sunglass/06.jpg': 'https://i.postimg.cc/zvWV9NtM/06.jpg',
-			'/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/00_capa.png': 'https://i.postimg.cc/vHfqbS4x/01.png',
+			'/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/00_capa_v2.png': 'https://i.postimg.cc/hv7ppzVR/01.png',
 			'/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/01.jpg': 'https://i.postimg.cc/4xcf1GFT/ARTE-AMISTOSO-CONFIRMADO-2-mini.jpg',
 			'/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/02.jpg': 'https://i.postimg.cc/q7dkbFWD/ARTE-AMISTOSO-CONFIRMADO-mini.jpg',
 			'/wp-content/uploads/portfolio/Social%20Media%20-%20Equipe%20de%20Futebol/03.jpg': 'https://i.postimg.cc/Pqkt3703/ARTE-COPA-SAPEENSE-PROXIMA-PARTIDA-mini.jpg',
@@ -562,11 +734,78 @@
 			return '';
 		}
 
-		function showImage(resetErrors = true) {
+		async function updateCardCover(button) {
+			const manualCover = (button.dataset.cover || '').trim();
+			const remoteCover = (button.dataset.remoteCover || '').trim();
+			const items = getManifestGallery(button);
+			const cover = items[0] || manualCover || '';
+			const thumb = button.querySelector('img');
+			const label = button.querySelector('span');
+
+			if (!thumb || !label) return;
+
+			// Se existe capa remota opcional (ex.: Apostamax), tenta promovê-la apenas se responder 200 OK
+			if (remoteCover && isExternalHttpUrl(remoteCover)) {
+				resolveExternalImageUrl(remoteCover).then((validRemoteUrl) => {
+					if (validRemoteUrl) {
+						thumb.src = validRemoteUrl;
+						thumb.hidden = false;
+						label.hidden = true;
+					}
+				});
+			}
+
+			if (!cover) {
+				thumb.hidden = true;
+				label.hidden = false;
+				return;
+			}
+
+			if (isExternalHttpUrl(cover)) {
+				const validCoverUrl = await resolveExternalImageUrl(cover);
+				if (validCoverUrl) {
+					thumb.src = validCoverUrl;
+					thumb.hidden = false;
+					label.hidden = true;
+				} else {
+					thumb.removeAttribute('src');
+					thumb.hidden = true;
+					label.hidden = false;
+				}
+				return;
+			}
+
+			if (thumb.getAttribute('src') !== cover) {
+				thumb.src = cover;
+			}
+			thumb.hidden = false;
+			label.hidden = true;
+		}
+
+		function applyPortfolioCovers() {
+			document.querySelectorAll('.js-portfolio-open').forEach((btn) => {
+				updateCardCover(btn);
+			});
+		}
+
+		applyPortfolioCovers();
+
+		fetch(manifestUrl)
+			.then((response) => (response.ok ? response.json() : {}))
+			.then((manifest) => {
+				portfolioManifest = manifest || {};
+				applyPortfolioCovers();
+			})
+			.catch(() => {
+				portfolioManifest = {};
+			});
+
+		async function showImage(resetErrors = true) {
 			if (resetErrors) failedAttempts = 0;
 			const src = gallery[index];
 			if (!src) return;
 
+			const token = ++renderToken;
 			title.textContent = currentTitle;
 			category.textContent = currentCategory;
 			prev.hidden = gallery.length < 2;
@@ -597,43 +836,80 @@
 				videoIframe.removeAttribute('src');
 			}
 
-			if (image) {
-				image.hidden = false;
-				image.alt = currentTitle + ' - arte ' + (index + 1);
-				delete image.dataset.triedFallback;
+			if (!image) return;
 
-				image.onload = () => {
-					if (stage) stage.classList.remove('is-loading');
-				};
+			image.hidden = false;
+			image.alt = currentTitle + ' - arte ' + (index + 1);
+			delete image.dataset.triedFallback;
 
-				image.onerror = () => {
-					const cur = image.getAttribute('src');
-					const altUrl = getFallbackUrl(cur);
-					if (altUrl && image.src !== altUrl && !image.dataset.triedFallback) {
-						image.dataset.triedFallback = '1';
-						image.src = altUrl;
+			const handleUnavailable = async () => {
+				if (token !== renderToken) return;
+				const altUrl = getFallbackUrl(src);
+				if (altUrl && !image.dataset.triedFallback) {
+					image.dataset.triedFallback = '1';
+					const resolvedAlt = isExternalHttpUrl(altUrl) ? await resolveExternalImageUrl(altUrl) : altUrl;
+					if (token !== renderToken) return;
+					if (resolvedAlt) {
+						image.src = resolvedAlt;
 						return;
 					}
-					delete image.dataset.triedFallback;
-					if (stage) stage.classList.remove('is-loading');
-					if (gallery.length < 2 || failedAttempts >= gallery.length - 1) return;
+				}
+				delete image.dataset.triedFallback;
+				if (failedAttempts < gallery.length - 1) {
 					failedAttempts += 1;
 					index = (index + 1) % gallery.length;
 					showImage(false);
-				};
-
-				image.src = src;
-
-				if (image.complete && image.naturalWidth > 0) {
-					if (stage) stage.classList.remove('is-loading');
-				} else {
-					if (stage) stage.classList.add('is-loading');
+					return;
 				}
+				// Todas as imagens deste projeto falharam ou retornaram 503
+				gallery = [buildFallbackSvg(currentTitle, 'Artes temporariamente indisponíveis no servidor')];
+				index = 0;
+				prev.hidden = true;
+				next.hidden = true;
+				if (stage) stage.classList.remove('is-loading');
+				image.onload = null;
+				image.onerror = null;
+				image.src = gallery[0];
+			};
+
+			if (isExternalHttpUrl(src)) {
+				if (stage) stage.classList.add('is-loading');
+				const validSrc = await resolveExternalImageUrl(src);
+				if (token !== renderToken) return;
+				if (!validSrc) {
+					await handleUnavailable();
+					return;
+				}
+				image.onload = () => {
+					if (token === renderToken && stage) stage.classList.remove('is-loading');
+				};
+				image.onerror = handleUnavailable;
+				image.src = validSrc;
+				if (image.complete && image.naturalWidth > 0 && stage) {
+					stage.classList.remove('is-loading');
+				}
+				return;
+			}
+
+			image.onload = () => {
+				if (token === renderToken && stage) stage.classList.remove('is-loading');
+			};
+			image.onerror = handleUnavailable;
+			image.src = src;
+
+			if (image.complete && image.naturalWidth > 0) {
+				if (stage) stage.classList.remove('is-loading');
+			} else {
+				if (stage) stage.classList.add('is-loading');
 			}
 		}
 
 		function preloadImage(url) {
-			if (!url || isVideoUrl(url)) return;
+			if (!url || isVideoUrl(url) || url.startsWith('data:')) return;
+			if (isExternalHttpUrl(url)) {
+				resolveExternalImageUrl(url);
+				return;
+			}
 			const preloader = new Image();
 			preloader.src = url;
 		}
@@ -646,12 +922,20 @@
 			preloadImage(gallery[prevIdx]);
 		}
 
+		function prefetchProjectGallery(list) {
+			if (!Array.isArray(list) || !list.length) return;
+			const externals = list.filter((u) => isExternalHttpUrl(u) && !isVideoUrl(u));
+			if (!externals.length) return;
+			externals.slice(0, 6).forEach((u) => resolveExternalImageUrl(u));
+		}
+
 		function openLightbox(button) {
 			gallery = buildGallery(button);
 			if (!gallery.length) return;
 			index = 0;
 			currentTitle = button.dataset.title || 'Portfolio';
 			currentCategory = button.dataset.category || '';
+			prefetchProjectGallery(gallery);
 			showImage();
 			lightbox.classList.add('is-open');
 			lightbox.setAttribute('aria-hidden', 'false');
@@ -660,10 +944,15 @@
 		}
 
 		function closeLightbox() {
+			renderToken++;
 			lightbox.classList.remove('is-open');
 			lightbox.setAttribute('aria-hidden', 'true');
 			document.documentElement.classList.remove('victor-lightbox-open');
-			if (image) image.removeAttribute('src');
+			if (image) {
+				image.onload = null;
+				image.onerror = null;
+				image.removeAttribute('src');
+			}
 			if (videoIframe) {
 				videoIframe.removeAttribute('src');
 				videoIframe.hidden = true;
@@ -682,10 +971,10 @@
 			button.addEventListener('click', () => {
 				openLightbox(button);
 			});
-			// Pré-carrega a primeira imagem ao passar o mouse ou focar no card
+			// Pré-carrega em lote ao passar o mouse sem exibir imagens 503
 			button.addEventListener('mouseenter', () => {
 				const g = buildGallery(button);
-				if (g && g[0]) preloadImage(g[0]);
+				prefetchProjectGallery(g);
 			}, { once: true });
 		});
 
